@@ -1,7 +1,7 @@
 // The other three corners of the quarter. They are generalised buildings, not the company's objects.
 import * as THREE from 'three';
-import { u, rnd, M, LOW, state as S, inCut, room, order, keep, uncut, box, boxc, boxk, cyl, add, ball, quad, slab, rr, tree, lampAt, flow, flowX, fan, person, car } from './kit.js?v=84';
-import { streetLamp } from './wl.js?v=84';
+import { u, rnd, M, LOW, state as S, inCut, room, order, keep, uncut, box, boxc, boxk, cyl, add, ball, quad, slab, rr, tree, lampAt, flow, flowX, fan, person, car } from './kit.js?v=88';
+import { streetLamp } from './wl.js?v=88';
 
 const pick = a => a[Math.floor(rnd() * a.length)];
 // ---- pavement, roads, trees and lamps round a 94 x 70 block

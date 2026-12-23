@@ -2,16 +2,16 @@
 // Everything is drawn by code, no models or textures are loaded.
 // createWorld(canvas, { low, progress }) -> { state, frame(dt), resize() }
 import * as THREE from 'three';
-import { town } from './city/town.js?v=84';
+import { town } from './city/town.js?v=88';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { build, bake, state as S, root, M as MT, LOW, car, reseed, rnd } from './city/kit.js?v=84';
-import { whiteLines, CY } from './city/wl.js?v=84';
-import { commercial, factory, logistics } from './city/three.js?v=84';
+import { build, bake, state as S, root, M as MT, LOW, car, reseed, rnd } from './city/kit.js?v=88';
+import { whiteLines, CY } from './city/wl.js?v=88';
+import { commercial, factory, logistics } from './city/three.js?v=88';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -190,7 +190,7 @@ const SITES = [
   { fn: logistics, ox: -87, oy: -63, cut: { x: 10.4, y: 14, z: .3 }, top: 20, bottom: 0, auto: true }
 ];
 export async function createWorld(canvas, { low = false, fixed = false } = {}) {
-  LOW.on = low; const breathe = () => new Promise(r => setTimeout(r));
+  LOW.on = low; const ph = matchMedia('(max-width: 760px)').matches; const breathe = () => new Promise(r => setTimeout(r));
   const R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = 1.4; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false; let shKey = '';
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 3, 1600);
@@ -316,20 +316,22 @@ export async function createWorld(canvas, { low = false, fixed = false } = {}) {
 
   const st = { az: -40, el: 16, dist: 330, tx: QCX, ty: 26, tz: QCZ, ox: .1, oy: 0, o0: 0, o1: 0, o2: 0, o3: 0, blue: 0, real: 1, built: 1, therm: 0, flow: 0, temp: -5, a0: 1, a1: 0, a2: 1, a3: 1, lift: 0, dof: 0, zoom: 1 };
   let cubeNext = -5; let w = 1, h = 1, dpr = 1, mx = 0, my = 0, tmx = 0, tmy = 0, scale = 1, still = false, skin = null, photos = [], lite = false, slow = 0, avg = 0, was = 0, wait = 0, hold = false;
-  const size = () => { dpr = Math.min(devicePixelRatio || 1, low ? 1.6 : 2) * scale; R.setPixelRatio(dpr); R.setSize(w, h, false); comp.setPixelRatio(dpr); comp.setSize(w, h); const W = Math.round(w * dpr), H = Math.round(h * dpr); if (rt.width !== W || rt.height !== H) { rt.dispose(); rt.depthTexture.dispose(); rt.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType); rt.setSize(W, H); du.tDepth.value = rt.depthTexture; } aoRt.forEach(r => r.setSize(W >> 1, H >> 1)); uPx2.value.set(1 / W, 1 / H); cam.aspect = w / h; uPx.value = h * dpr * .2; };
+  const size = () => { dpr = Math.min(devicePixelRatio || 1, ph ? 2.6 : low ? 1.6 : 2) * scale; R.setPixelRatio(dpr); R.setSize(w, h, false); comp.setPixelRatio(dpr); comp.setSize(w, h); const W = Math.round(w * dpr), H = Math.round(h * dpr); if (rt.width !== W || rt.height !== H) { rt.dispose(); rt.depthTexture.dispose(); rt.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType); rt.setSize(W, H); du.tDepth.value = rt.depthTexture; } aoRt.forEach(r => r.setSize(W >> 1, H >> 1)); uPx2.value.set(1 / W, 1 / H); cam.aspect = w / h; uPx.value = h * dpr * .2; };
   addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; }, { passive: true });
   return {
     state: st, renderer: R, comp, scene, bloom, own, cam,
     resize(nw, nh) { w = nw; h = nh; size(); },
     // lays photos on the scene (skin.js): each photo gets the camera it was made with and a map of what that camera sees
     async skin(shots, view, air, all, dev) {
-      const { skinShader, SLOTS, VER } = await import('./skin.js?v=84'), L = new THREE.ImageBitmapLoader(), W = low ? 2160 : 2880, H = W * 860 / 1440; L.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(low ? { resizeWidth: W, resizeHeight: H, resizeQuality: 'high' } : {}) });
-      const load = async s => { const p = new THREE.Texture(await L.loadAsync(`photo/${s.name}${matchMedia('(max-width: 760px)').matches ? '-m' : ''}.avif?v=${VER}`).catch(() => L.loadAsync(`photo/${s.name}.webp?v=${VER}`))); p.flipY = false; p.colorSpace = THREE.NoColorSpace; p.anisotropy = 8; p.generateMipmaps = true; p.minFilter = THREE.LinearMipmapLinearFilter; p.needsUpdate = true; R.initTexture(p); return p; };
+      const { skinShader, SLOTS, VER } = await import('./skin.js?v=88'), L = new THREE.ImageBitmapLoader(), W = low ? 2160 : 2880, H = W * 860 / 1440; L.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(low ? { resizeWidth: W, resizeHeight: H, resizeQuality: 'high' } : {}) });
+      const part = s => ph && s !== shots[0] ? Math.min(.28, Math.max(0, s.cx - .36)) : -1; // a phone gets 72% of the photo's width, all it can show
+      const L2 = new THREE.ImageBitmapLoader(); L2.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+      const load = async s => { const p = new THREE.Texture(part(s) >= 0 ? await L2.loadAsync(`photo/${s.name}-m.avif?v=${VER}`).catch(() => L2.loadAsync(`photo/${s.name}-m.webp?v=${VER}`)) : await L.loadAsync(`photo/${s.name}.avif?v=${VER}`).catch(() => L.loadAsync(`photo/${s.name}.webp?v=${VER}`))); p.flipY = false; p.colorSpace = THREE.NoColorSpace; p.anisotropy = 8; p.generateMipmaps = true; p.minFilter = THREE.LinearMipmapLinearFilter; p.needsUpdate = true; R.initTexture(p); return p; };
       const first = [await load(shots[0])];
       const pass = new ShaderPass(skinShader(SLOTS)), u = pass.uniforms, keep = { ...st }, size0 = [w, h], hide = [...byCar, beams, snow, fanMesh];
       u.uInv = pass.material.uniforms.uInv = uInv; u.uW = pass.material.uniforms.uW = uW; u.uReg.value = U.uReg.value; still = true; w = 1440; h = 860;
-      photos = shots.map((s, i) => { const v = view(s.view); Object.assign(st, v, { az: v.az + s.az, el: v.el + s.el, lift: 0, built: 1, blue: 0, therm: 0, flow: 0, dof: 0, temp: air }); this.frame(0);
-        const t = new THREE.WebGLRenderTarget(W, H, { format: THREE.RedFormat }); t.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedIntType); const was = hide.map(o => o.visible); hide.forEach(o => o.visible = false); R.setRenderTarget(t); R.clear(); R.render(scene, cam); R.setRenderTarget(null); hide.forEach((o, j) => o.visible = was[j]);
+      photos = shots.map((s, i) => { const v = view(s.view); Object.assign(st, v, { az: v.az + s.az, el: v.el + s.el, lift: 0, built: 1, blue: 0, therm: 0, flow: 0, dof: 0, temp: air }); this.frame(0); const x0 = part(s), tw = x0 < 0 ? W : Math.round(W * .72); if (x0 >= 0) { cam.setViewOffset(1440, 860, (x0 - v.ox) * 1440, v.oy * 860, 1440 * .72, 860); cam.updateProjectionMatrix(); }
+        const t = new THREE.WebGLRenderTarget(tw, H, { format: THREE.RedFormat }); t.depthTexture = new THREE.DepthTexture(tw, H, THREE.UnsignedIntType); const was = hide.map(o => o.visible); hide.forEach(o => o.visible = false); R.setRenderTarget(t); R.clear(); R.render(scene, cam); R.setRenderTarget(null); hide.forEach((o, j) => o.visible = was[j]);
         const eye = cam.position.clone(), d = dev(s.view), a = (d.az + s.az) * Math.PI / 180, e = (d.el + s.el) * Math.PI / 180, r = d.dist * .94; // lead: where the page's camera stands on this screen when the photo is its own
         return { name: s.name, pic: first[i], depth: t.depthTexture, M: new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), eye, lead: new THREE.Vector3(d.tx + Math.sin(a) * Math.cos(e) * r, d.ty + Math.sin(e) * r, d.tz + Math.cos(a) * Math.cos(e) * r), open: new THREE.Vector4(v.o0, v.o1, v.o2, v.o3), on: i ? 0 : 1 }; });
       [w, h] = size0; still = false; comp.addPass(pass); skin = pass; rt.samples = 2; rt.dispose(); size(); for (const k of all) { Object.assign(st, view(k)); this.frame(0); } // every view once behind the first picture, so no flight has to wait
@@ -338,13 +340,13 @@ export async function createWorld(canvas, { low = false, fixed = false } = {}) {
     // at the start: draw a few frames, see how long the graphics card needs, pick the sharpness it can hold
     tune() {
       if (fixed) return; const gl = R.getContext(), px = new Uint8Array(4), rd = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); for (let i = 0; i < 6; i++) this.frame(.016); rd(); let ms = 1e3; // the card wakes up slowly, so the best of three tries counts
-      for (let k = 0; k < 3; k++) { const t = performance.now(); for (let i = 0; i < 4; i++) this.frame(.016); rd(); ms = Math.min(ms, (performance.now() - t) / 4); } if (ms > 21) { scale = Math.max(.6, Math.sqrt(21 / ms)); size(); } return ms;
+      for (let k = 0; k < 3; k++) { const t = performance.now(); for (let i = 0; i < 4; i++) this.frame(.016); rd(); ms = Math.min(ms, (performance.now() - t) / 4); } if (ms > 21) { scale = Math.max(ph ? .75 : .6, Math.sqrt(21 / ms)); size(); } return ms;
     },
     frame(dt) {
       // a slow machine gets fewer pixels instead of a jerky picture
       if (!fixed && !hold && dt < .07) { avg += (dt - avg) * .06; slow = dt > .026 ? slow + 1 : Math.max(0, slow - .5);
         if (wait && !--wait && avg > was * .9) { scale += .15; hold = true; size(); } // fewer pixels did not help, so the wait is not in the picture: sharpness comes back
-        else if (!wait && slow > 40 && scale > .62) { was = avg; scale -= .15; slow = 0; wait = 70; size(); } }
+        else if (!wait && slow > 40 && scale > (ph ? .76 : .62)) { was = avg; scale -= .15; slow = 0; wait = 70; size(); } }
       dt = Math.min(dt, .05); U.uT.value += dt; const T = st.temp, W = weather(T);
       U.uTop.value.copy(W[1]); U.uHor.value.copy(W[2]); U.uGlow.value.copy(W[3]); sun.color.copy(W[4]); sun.intensity = W[5] * (1 - st.blue); U.uSunC.value.copy(W[4]).multiplyScalar(W[5] * .3 * (1 - st.blue)); fill.intensity = W[6] * 1.5 * (1 - st.blue * .7); fill.color.copy(W[2]).lerp(W[1], .6); fill.groundColor.copy(W[2]).multiplyScalar(.35); U.uFog.value = W[7] * .3; U.uNight.value = W[8];
       U.uSnow.value = 1 - smooth(-2, 7, T); U.uLeaf.value = smooth(7, 17, T); U.uHeat.value = smooth(14, 34, T); uFall.value = (1 - smooth(-3, 4, T)) * (T < -10 ? 1 : .62); snow.visible = uFall.value > .01; const wind = 1.4 + smooth(-6, -20, T) * 11; uDrift.value.x += wind * dt; uDrift.value.y -= (2.4 + wind * .25) * dt; uDrift.value.z += wind * .3 * dt;

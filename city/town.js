@@ -1,7 +1,7 @@
 // The city around the quarter: every block has its own plan (courtyard houses, panel slabs, towers, offices, small houses, a park, a stadium, a building site).
 // Only lists are made here: H houses, B boxes, C cylinders, R pitched roofs, T trees. world.js draws each list as one instanced mesh.
 // The camera always looks from the south-west, so balconies and shop fronts are put on the west (-x) and south (+z) walls.
-import { rnd, reseed } from './kit.js?v=84';
+import { rnd, reseed } from './kit.js?v=88';
 const BRICK = [[.17, .095, .066], [.13, .078, .06], [.2, .13, .09]], CREAM = [[.36, .3, .21], [.33, .28, .22], [.3, .3, .27], [.36, .24, .16]], PANEL = [[.27, .27, .26], [.25, .27, .29], [.32, .29, .24]], WHITE = [[.42, .42, .4], [.36, .37, .38], [.12, .125, .135]], GLASS = [[.075, .08, .09], [.06, .085, .1], [.12, .1, .075]];
 const PAL = [PANEL, PANEL, GLASS, [...BRICK, ...CREAM, ...CREAM], WHITE], CELL = [[3, 3], [4.2, 3.4], [1.8, 3.5], [2.6, 3.4], [3.2, 3.2]]; // window step, floor height; the shader has the same numbers
 const pick = a => a[Math.floor(rnd() * a.length)], chance = p => rnd() < p;

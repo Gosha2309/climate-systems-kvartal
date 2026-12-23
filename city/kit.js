@@ -1,7 +1,7 @@
 // Drawing kit for the quarter: boxes, pipes, slabs and glass in metres, baked into a few big meshes.
 // Plan coordinates are x (east), y (north), z (up); u() turns them into the scene's axes.
 import * as THREE from 'three';
-import { people, carParts } from './body.js?v=84';
+import { people, carParts } from './body.js?v=88';
 export const u = (x, y, z) => new THREE.Vector3(x, z, -y);
 let seed = 7; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; export const reseed = n => { seed = n; };
 export const LOW = { on: false };

@@ -1,6 +1,6 @@
 // ЖК White Lines, redrawn from the Archimatika drawings for the live scene (ported from hero-test/render/wl3.js).
 import * as THREE from 'three';
-import { u, rnd, M, LOW, state as S, root, inCut, room, mirror, uncut, box, boxc, boxk, cyl, rrN, rr, clip, slab, quad, norm, grow, tree, lampAt, liftBy, minX, flow, flowX, fan, person, figure, car, ball, add } from './kit.js?v=84';
+import { u, rnd, M, LOW, state as S, root, inCut, room, mirror, uncut, box, boxc, boxk, cyl, rrN, rr, clip, slab, quad, norm, grow, tree, lampAt, liftBy, minX, flow, flowX, fan, person, figure, car, ball, add } from './kit.js?v=88';
 const A = 20.5, B = 11.5, R = 6.5, FH = 3.1, SH = 5.5, Z0 = 2 * SH, L1 = -3.3, L2 = -6.6, BZ = L2;
 const POLY = [[-30, -18], [44, -18], [44, 32], [-30, 32]], TOWERS = [{ x: 0, y: 0, rot: 0, nf: 24, main: true }];
 const PX0 = -40, PX1 = 54, PY0 = -28, PY1 = 42, PZ = -13; export const CY = 3.25;

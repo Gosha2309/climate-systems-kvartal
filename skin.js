@@ -1,7 +1,7 @@
 // Photos laid on the living quarter: every point of the scene looks up its colour in the photos that really see it.
 // The camera, the opening buildings and the engineering lines stay 3D, only the surface comes from the photos.
 import * as THREE from 'three';
-export const VER = 6; // photo files, raise after replacing one
+export const VER = 7; // photo files, raise after replacing one
 export const AIR = 5; // the photos were made at +5°, no snow
 // view: shot of the page; az, el: how the photo's camera differs from that shot
 export const SHOTS = [

@@ -13,7 +13,7 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; } h1 { font-size: var(--t1); 
 .skip { position: fixed; left: 16px; top: -80px; z-index: 30; background: #fff; color: #2f3135; padding: 14px 20px; } .skip:focus { top: 16px; }
 
 /* the scene: a ready picture first, the live canvas fades in over it */
-.world { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; background: var(--night) url(photo/hero-s.webp?v=6) 70% 50% / cover no-repeat; }
+.world { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; background: var(--night) url(photo/hero-s.webp?v=7) 70% 50% / cover no-repeat; }
 .world canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; } .live .world canvas { opacity: 1; }
 .dip { position: absolute; inset: 0; background: #070b13; pointer-events: none; }
 .world::before, .world::after { content: ""; position: absolute; inset: 0; z-index: 1; transition: opacity .9s; }
@@ -41,6 +41,9 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; } h1 { font-size: var(--t1); 
 section { position: relative; padding: 0 var(--edge); }
 .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 84px; padding-bottom: 56px; }
 .hero h1 { max-width: 7.2em; } .hero .lead { max-width: 20em; margin: 28px 0 36px; font-size: var(--t3); line-height: 1.42; color: rgba(255,255,255,.9); }
+
+@keyframes rise { from { opacity: 0; translate: 0 26px; } } .hero > * { animation: rise .9s var(--ease) backwards; } .hero > :nth-child(2) { animation-delay: .12s; } .hero > :nth-child(3) { animation-delay: .24s; }
+@media (prefers-reduced-motion: reduce) { .hero > * { animation: none; } }
 
 /* services: one list; the open line decides what the building shows */
 .serv { height: 420svh; } .serv .pin { position: sticky; top: 0; height: 100svh; min-height: 600px; display: flex; flex-direction: column; justify-content: center; padding-top: 72px; padding-bottom: 24px; }
@@ -71,14 +74,15 @@ footer { position: relative; padding: 40px var(--edge); background: #0b1420; } f
   .top > div, .top.solid > div { height: 64px; } .logo img { width: 142px; }
 }
 @media (max-width: 760px) {
-  .world { background-position: 50% 50%; }
-  .world::before { display: none; } [data-view] .world::after { opacity: 1; background: linear-gradient(rgba(9,15,25,.55), rgba(9,15,25,0) 16%), linear-gradient(0deg, rgba(9,15,25,.94), rgba(9,15,25,.78) 38%, rgba(9,15,25,0) 66%); }
+  .world { background: var(--night) url(photo/hero-s.webp?v=7) 69% -.7% / auto 58.8% no-repeat; } .world canvas { height: 56%; } .calm .world { background-size: auto 62%; }
+  .world::before { display: none; } [data-view] .world::after { opacity: 1; background: linear-gradient(rgba(9,15,25,.55), rgba(9,15,25,0) 16%), linear-gradient(0deg, #0e1826 43.8%, rgba(14,24,38,.86) 49%, rgba(14,24,38,.3) 57%, rgba(14,24,38,0) 64%); }
   .hero { justify-content: flex-end; padding-bottom: 28px; } .hero .lead { margin: 16px 0 22px; font-size: 17px; } .btn { min-height: 54px; padding: 0 22px; }
   .serv .pin { justify-content: flex-end; padding-bottom: 18px; min-height: 0; } .serv h2 + p { display: none; } .list { margin-top: 12px; } .list button { font-size: 18px; padding: 8px 0; min-height: 38px; } .more p { font-size: 16px; } .act { margin: 4px 0 8px; }
   .types .pin { padding: 0 0 18px; justify-content: flex-end; min-height: 0; } .types .list { margin-top: 12px; display: block; } .types .list li { height: auto; } .types .list li:last-child { border-bottom: 1px solid rgba(255,255,255,.2); } .types .list button { padding: 8px 0; }
   .p22 { justify-content: flex-end; padding-bottom: 22px; isolation: isolate; }
-  .p22::before { content: ""; position: absolute; z-index: -1; inset: 26% 0 0; background: linear-gradient(rgba(9,15,25,0), rgba(9,15,25,.86) 22%); } .deg { margin: 12px 0 2px; } .say { min-height: 9.2em; font-size: 16px; margin-top: 12px; } .deg b { font-size: 42px; } .sys { gap: 6px; margin-top: 6px; } .sys li { padding: 6px 10px; font-size: 14px; } .p22 h2 + p { margin-top: 8px; font-size: 16px; } .kyiv { margin-top: 2px; }
+  .p22::before { content: ""; position: absolute; z-index: -1; inset: 36% 0 0; background: linear-gradient(rgba(14,24,38,0), rgba(14,24,38,.9) 16%); } .deg { margin: 12px 0 2px; } .say { min-height: 9.2em; font-size: 16px; margin-top: 12px; } .deg b { font-size: 42px; } .sys { gap: 6px; margin-top: 6px; } .sys li { padding: 6px 10px; font-size: 14px; } .p22 h2 + p { margin-top: 8px; font-size: 16px; } .kyiv { margin-top: 2px; }
 }
 
 /* no WebGL or reduced motion: the same page over still pictures, nothing sticks or moves */
 .calm .serv, .calm .types { height: auto; } .calm .pin { position: relative; height: auto; min-height: 100svh; } .calm * { transition: none !important; }
+@media (max-width: 760px) { .calm section:not(.hero) { background: var(--night); margin-top: 0; } .calm .pin, .calm .p22 { min-height: 0; padding: 72px 0; } .calm .p22 { padding-inline: var(--edge); } .calm .p22::before { display: none; } }
