@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ресторан «Кім Кімчі»: Climate Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=19">
+<script>
+  // background variant, chosen in the corner (mockup only)
+  document.documentElement.dataset.bg = new URLSearchParams(location.search).get('bg') || localStorage.getItem('cs-bg') || 'mix';
+  // motion only when it is allowed; if the library never arrives, the page shows as is
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  }
+</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><img class="lw" src="img/logo-dark-bg.svg" alt="Climate Systems"><img class="lc" src="img/logo.svg" alt=""></a>
+  <nav class="nav" aria-label="Головне меню"><a href="../">Головна</a><div class="sub"><a href="services.html">Послуги</a><div class="subm"><a href="services.html">Продаж обладнання й&nbsp;матеріалів</a><a href="service-turnkey.html">Комплексні проєкти під ключ</a><a href="service-design.html">Консалтинг і&nbsp;проєктування</a><a href="service-install.html">Монтаж і&nbsp;пусконалагодження</a><a href="service-care.html">Сервісне обслуговування</a><a href="service-audit.html">Технічний аудит</a></div></div><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <a class="tel" href="contacts.html">+38 0XX XXX XX XX</a>
+  <button class="menu" aria-label="Меню" aria-expanded="false"><i></i></button>
+</div></header>
+<main>
+<section class="shot ph-head"><div class="bg"><img src="ph/restaurant.webp" alt="" decoding="async"></div>
+  <span class="ex" style="top:96px;right:var(--edge)">фото-приклад</span><div class="wrap"><div><a class="crumb" href="projects.html">← Усі проєкти</a><h1>Ресторан «Кім Кімчі»</h1><p>Київ. Вентиляція.</p></div></div></section>
+<section class="case" aria-label="Про проєкт"><div class="txt"><div class="stay">
+  <dl><div><dt>Категорія</dt><dd>Комерційна нерухомість</dd></div><div><dt>Адреса</dt><dd>Київ</dd></div><div><dt>Обсяг</dt><dd>Ресторан</dd></div><div><dt>Площа</dt><dd>Уточнить компанія</dd></div><div><dt>Рік</dt><dd>Уточнить компанія</dd></div></dl>
+  <h2>Задача й виклики</h2><p>Що було потрібно замовнику й що ускладнювало роботу. Два-три речення надасть компанія.</p>
+  <h2>Реалізація</h2><ul><li>Вентиляція: приплив свіжого повітря й витяжка</li></ul></div></div>
+  <div class="shots"><div class="pic " data-open><img src="ph/duct-shop.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div><div class="pic " data-open><img src="ph/steel.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div><div class="pic " data-open><img src="ph/fans.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div></div></section>
+<a class="shot next" href="project-verywell.html"><div class="bg"><img src="img/verywell.webp" alt="" loading="lazy" decoding="async" style="object-position:60% 50%"></div><div class="wrap"><span>Наступний проєкт</span><h2>Very Well Cafe</h2><span class="go">Дивитися <span aria-hidden="true">→</span></span></div></a>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><img src="img/logo-dark-bg.svg" alt="Climate Systems"><p>Найкращі кліматичні рішення</p><p>Київ, вул. Шолуденка, 1А</p></div>
+  <nav aria-label="Сторінки"><a href="services.html">Послуги</a><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <div><a href="contacts.html">+38 0XX XXX XX XX</a><a href="mailto:office@climatesystems.ua">office@climatesystems.ua</a><a href="https://www.instagram.com/climate_systems/">Instagram</a></div>
+  <p class="legal">© 2007–2026 Climate Systems. Макет. Фото-приклади: Unsplash; lun.ua; Wikimedia Commons: Influence Media (CC BY 4.0), Wolfmann (CC BY-SA 4.0), Tony Webster (CC BY 4.0), Los Angeles AFB (public domain). На сайті будуть фото компанії.</p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js?v=19"></script>
+<script src="v3.js?v=19"></script>
+</body>
+</html>

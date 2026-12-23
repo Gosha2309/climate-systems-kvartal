@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Монтаж і&nbsp;пусконалагодження: Climate Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=19">
+<script>
+  // background variant, chosen in the corner (mockup only)
+  document.documentElement.dataset.bg = new URLSearchParams(location.search).get('bg') || localStorage.getItem('cs-bg') || 'mix';
+  // motion only when it is allowed; if the library never arrives, the page shows as is
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  }
+</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><img class="lw" src="img/logo-dark-bg.svg" alt="Climate Systems"><img class="lc" src="img/logo.svg" alt=""></a>
+  <nav class="nav" aria-label="Головне меню"><a href="../">Головна</a><div class="sub"><a href="services.html" aria-current=true>Послуги</a><div class="subm"><a href="services.html">Продаж обладнання й&nbsp;матеріалів</a><a href="service-turnkey.html">Комплексні проєкти під ключ</a><a href="service-design.html">Консалтинг і&nbsp;проєктування</a><a href="service-install.html" aria-current=page>Монтаж і&nbsp;пусконалагодження</a><a href="service-care.html">Сервісне обслуговування</a><a href="service-audit.html">Технічний аудит</a></div></div><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <a class="tel" href="contacts.html">+38 0XX XXX XX XX</a>
+  <button class="menu" aria-label="Меню" aria-expanded="false"><i></i></button>
+</div></header>
+<main>
+<section class="shot ph-head low"><div class="bg"><img src="ph/mount.webp" alt="" decoding="async"></div>
+  <span class="ex" style="top:96px;right:var(--edge)">фото-приклад</span><div class="wrap"><div> <h1 class="long">Монтаж і&nbsp;пусконалагодження</h1><p>Кожну послугу можна замовити й окремо.</p></div></div></section>
+<nav class="tabs" aria-label="Послуги"><div><a href="services.html">Продаж обладнання й&nbsp;матеріалів</a><a href="service-turnkey.html">Комплексні проєкти під ключ</a><a href="service-design.html">Консалтинг і&nbsp;проєктування</a><a href="service-install.html" aria-current=page>Монтаж і&nbsp;пусконалагодження</a><a href="service-care.html">Сервісне обслуговування</a><a href="service-audit.html">Технічний аудит</a></div></nav>
+<section class="half flip inc"><div class="pic " data-open><img src="ph/gauge.webp" alt="" loading="lazy" decoding="async" data-drift><span class="ex">фото-приклад</span></div><div class="txt"><h2 data-rise>Що входить</h2><h3>Монтаж</h3><p>Власні бригади монтують системи за проєктом і ведуть виконавчу документацію.</p><ul class="list2"><li>Заміри й комплектація</li><li>Монтаж систем за проєктом</li><li>Координація із суміжниками</li><li>Виконавчі схеми</li></ul><h3>Пусконалагоджу&shy;вальні роботи</h3><p>Запускаємо обладнання, налаштовуємо режими, перевіряємо витрати повітря й температуру.</p><ul class="list2"><li>Пробний запуск</li><li>Балансування систем</li><li>Налаштування автоматики</li><li>Перевірка працездатності</li></ul><div class="btns"><a class="btn g" href="#start">Обговорити проєкт <span aria-hidden="true">→</span></a></div></div></section>
+<a class="shot next" href="project.html"><div class="bg"><img src="img/wl-night.webp" alt="" loading="lazy" decoding="async" style="object-position:45% 40%"></div><div class="wrap"><span>Приклад об'єкта. Який саме показати, уточнить компанія</span><h2>ЖК White Lines</h2><span class="go">Дивитися <span aria-hidden="true">→</span></span></div></a>
+<section class="shot talk" id="start"><div class="bg"><img src="ph/trails.webp" alt="" loading="lazy" decoding="async" data-drift></div>
+  <div class="wrap">
+    <div class="t"><h2 data-rise>Обговоримо ваш проєкт</h2>
+      <h3 class="lead" data-rise>Як почати співпрацю</h3>
+      <ol class="begin" data-rise><li><h3>Зв'яжіться з нами</h3><p>Зателефонуйте, напишіть на пошту або залиште контакти у формі.</p></li><li><h3>Розкажіть про об'єкт</h3><p>Тип будівлі, адреса, площа й етап робіт. Якщо є проєкт або креслення, надішліть їх.</p></li><li><h3>Зустріньтеся з інженером</h3><p>В офісі або на об'єкті: інженер огляне будівлю й уточнить задачу.</p></li><li><h3>Отримайте пропозицію</h3><p>Рішення, строки й вартість. Погоджуємо умови та підписуємо договір.</p></li></ol>
+      <p class="call" data-rise><b>+38 0XX XXX XX XX</b><a href="mailto:office@climatesystems.ua"><b>office@climatesystems.ua</b></a></p></div>
+    <form class="form" data-rise>
+      <h3>Залиште контакти, і ми зателефонуємо</h3>
+      <label>Ваше ім'я<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="tel" type="tel" autocomplete="tel" required></label>
+      <label>Послуга<select name="service"><option>Продаж обладнання й&nbsp;матеріалів</option><option>Комплексні проєкти під ключ</option><option>Консалтинг і&nbsp;проєктування</option><option selected>Монтаж і&nbsp;пусконалагодження</option><option>Сервісне обслуговування</option><option>Технічний аудит</option></select></label>
+      <label>Тип об'єкта<select name="type"><option>Житлова нерухомість</option><option>Комерційна нерухомість</option><option>Промислові та виробничі об'єкти</option><option>Інфраструктурні та спеціалізовані об'єкти</option></select></label>
+      <label>Коротко про задачу<textarea name="msg" rows="2"></textarea></label>
+      <button class="btn g">Надіслати</button>
+      <p class="small">Макет: форма поки нічого не надсилає.</p>
+      <p class="done" role="status">Дякуємо! На готовому сайті заявка одразу потрапить до менеджера.</p>
+    </form>
+  </div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><img src="img/logo-dark-bg.svg" alt="Climate Systems"><p>Найкращі кліматичні рішення</p><p>Київ, вул. Шолуденка, 1А</p></div>
+  <nav aria-label="Сторінки"><a href="services.html">Послуги</a><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <div><a href="contacts.html">+38 0XX XXX XX XX</a><a href="mailto:office@climatesystems.ua">office@climatesystems.ua</a><a href="https://www.instagram.com/climate_systems/">Instagram</a></div>
+  <p class="legal">© 2007–2026 Climate Systems. Макет. Фото-приклади: Unsplash; lun.ua; Wikimedia Commons: Influence Media (CC BY 4.0), Wolfmann (CC BY-SA 4.0), Tony Webster (CC BY 4.0), Los Angeles AFB (public domain). На сайті будуть фото компанії.</p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="app.js?v=19"></script>
+<script src="v3.js?v=19"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Проєкти: Climate Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="style.css?v=19">
+<script>
+  // background variant, chosen in the corner (mockup only)
+  document.documentElement.dataset.bg = new URLSearchParams(location.search).get('bg') || localStorage.getItem('cs-bg') || 'mix';
+  // motion only when it is allowed; if the library never arrives, the page shows as is
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(() => { if (!window.gsap) document.documentElement.classList.remove('js'); }, 2500);
+  }
+</script>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="../"><img class="lw" src="img/logo-dark-bg.svg" alt="Climate Systems"><img class="lc" src="img/logo.svg" alt=""></a>
+  <nav class="nav" aria-label="Головне меню"><a href="../">Головна</a><div class="sub"><a href="services.html">Послуги</a><div class="subm"><a href="services.html">Продаж обладнання й&nbsp;матеріалів</a><a href="service-turnkey.html">Комплексні проєкти під ключ</a><a href="service-design.html">Консалтинг і&nbsp;проєктування</a><a href="service-install.html">Монтаж і&nbsp;пусконалагодження</a><a href="service-care.html">Сервісне обслуговування</a><a href="service-audit.html">Технічний аудит</a></div></div><a href="projects.html" aria-current=page>Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <a class="tel" href="contacts.html">+38 0XX XXX XX XX</a>
+  <button class="menu" aria-label="Меню" aria-expanded="false"><i></i></button>
+</div></header>
+<main>
+<section class="shot ph-head"><div class="bg"><img src="ph/tower.webp" alt="" decoding="async" style="object-position:50% 35%"></div>
+  <div class="wrap"><div><h1>Проєкти</h1></div><p>Житлові комплекси, торговельні центри, ресторани й спортивні об'єкти. Оберіть тип будівлі або знайдіть об'єкт на карті.</p></div></section>
+<section class="mapx" id="objects"><div id="map" role="region" aria-label="Карта об'єктів у Києві"></div><div class="mx"><b>Київ і Вишневе</b><ul id="list"></ul><button type="button" class="all" id="all">Показати все місто</button></div></section>
+<section class="sec flush"><div class="wrap"><div class="chips" role="group" aria-label="Тип об'єкта"><button type="button" data-f="all" aria-pressed="true">Усі</button><button type="button" data-f="1" aria-pressed="false">Житлова нерухомість</button><button type="button" data-f="2" aria-pressed="false">Комерційна нерухомість</button><button type="button" data-f="3" aria-pressed="false">Промислові та виробничі об'єкти</button><button type="button" data-f="4" aria-pressed="false">Інфраструктурні та спеціалізовані об'єкти</button></div></div>
+  <div class="grid" id="grid"><a class="card" href="project.html" data-c="1"><img src="img/whitelines.webp" alt="ЖК White Lines" loading="lazy" decoding="async" style="object-position:50% 30%"><span><h3>ЖК White Lines</h3><p>Опалення, кондиціювання, вентиляція</p></span></a><a class="card" href="project-edeldorf.html" data-c="1"><img src="img/edeldorf.webp" alt="ЖК Edeldorf Hills" loading="lazy" decoding="async" style="object-position:62% 45%"><span><h3>ЖК Edeldorf Hills</h3><p>Вентиляція й протидимний захист</p></span></a><a class="card" href="project-edelweiss.html" data-c="1"><img src="ph/flats.webp" alt="ЖК «Едельвейс»" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>ЖК «Едельвейс»</h3><p>Вентиляція й протидимний захист</p></span></a><a class="card" href="project-orangerie.html" data-c="1"><img src="ph/flats2.webp" alt="ЖК «Оранжерея»" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>ЖК «Оранжерея»</h3><p>Вентиляція й протидимний захист</p></span></a><a class="card" href="project-naddnipryanske.html" data-c="1"><img src="ph/tower.webp" alt="Комплекс на Наддніпрянському шосе, 2-А" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Комплекс на Наддніпрянському шосе, 2-А</h3><p>Вентиляція й протидимний захист, 8 будинків і паркінг</p></span></a><a class="card" href="project-pravdy.html" data-c="1"><img src="ph/turnkey.webp" alt="Житловий район на проспекті Правди" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Житловий район на проспекті Правди</h3><p>Вентиляція й протидимний захист</p></span></a><a class="card" href="project-vyshneve.html" data-c="1"><img src="ph/parking2.webp" alt="ЖК у Вишневому" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>ЖК у Вишневому</h3><p>Вентиляція й протидимний захист, підземний паркінг</p></span></a><a class="card" href="project-retroville.html" data-c="2"><img src="img/retroville.webp" alt="ТРЦ Ретровіль" loading="lazy" decoding="async" style="object-position:35% 60%"><span><h3>ТРЦ Ретровіль</h3><p>Торговельний центр, Київ</p></span></a><a class="card" href="project-novus.html" data-c="2"><img src="img/novus.webp" alt="Novus" loading="lazy" decoding="async" style="object-position:40% 40%"><span><h3>Novus</h3><p>Супермаркет, Київ</p></span></a><a class="card" href="project-arsenal.html" data-c="2"><img src="ph/court.webp" alt="Стадіон «Арсенал» і корти для падел-тенісу" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Стадіон «Арсенал» і корти для падел-тенісу</h3><p>Вентиляція кортів і будівель</p></span></a><a class="card" href="project-mazepy.html" data-c="2"><img src="ph/mall.webp" alt="Торговельний комплекс на вул. Івана Мазепи, 1" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Торговельний комплекс на вул. Івана Мазепи, 1</h3><p>Протидимний захист</p></span></a><a class="card" href="project-kim-kimchi.html" data-c="2"><img src="ph/restaurant.webp" alt="Ресторан «Кім Кімчі»" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Ресторан «Кім Кімчі»</h3><p>Вентиляція</p></span></a><a class="card" href="project-verywell.html" data-c="2"><img src="img/verywell.webp" alt="Very Well Cafe" loading="lazy" decoding="async" style="object-position:60% 50%"><span><h3>Very Well Cafe</h3><p>Кафе, Київ</p></span></a><a class="card" href="project-atb.html" data-c="2"><img src="ph/ducts2.webp" alt="АТБ на Нижньому Валу" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>АТБ на Нижньому Валу</h3><p>Супермаркет, Київ</p></span></a><div class="card" data-c="2"><img src="ph/office2.webp" alt="Бізнес-центр" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Бізнес-центр</h3><p>Проєкт додасть компанія</p></span></div><div class="card" data-c="2"><img src="ph/meeting.webp" alt="Офіс" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Офіс</h3><p>Проєкт додасть компанія</p></span></div><div class="card" data-c="3"><img src="ph/plant.webp" alt="Виробництво" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Виробництво</h3><p>Проєкт додасть компанія</p></span></div><div class="card" data-c="3"><img src="ph/hall.webp" alt="Виробничий цех" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Виробничий цех</h3><p>Проєкт додасть компанія</p></span></div><div class="card" data-c="4"><img src="ph/warehouse.webp" alt="Логістичний центр" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Логістичний центр</h3><p>Проєкт додасть компанія</p></span></div><div class="card" data-c="4"><img src="ph/parking.webp" alt="Підземний паркінг" loading="lazy" decoding="async"><span class="ex">фото-приклад</span><span><h3>Підземний паркінг</h3><p>Проєкт додасть компанія</p></span></div></div></section><section class="shot talk" id="start"><div class="bg"><img src="ph/trails.webp" alt="" loading="lazy" decoding="async" data-drift></div>
+  <div class="wrap">
+    <div class="t"><h2 data-rise>Обговоримо ваш проєкт</h2>
+      <h3 class="lead" data-rise>Як почати співпрацю</h3>
+      <ol class="begin" data-rise><li><h3>Зв'яжіться з нами</h3><p>Зателефонуйте, напишіть на пошту або залиште контакти у формі.</p></li><li><h3>Розкажіть про об'єкт</h3><p>Тип будівлі, адреса, площа й етап робіт. Якщо є проєкт або креслення, надішліть їх.</p></li><li><h3>Зустріньтеся з інженером</h3><p>В офісі або на об'єкті: інженер огляне будівлю й уточнить задачу.</p></li><li><h3>Отримайте пропозицію</h3><p>Рішення, строки й вартість. Погоджуємо умови та підписуємо договір.</p></li></ol>
+      <p class="call" data-rise><b>+38 0XX XXX XX XX</b><a href="mailto:office@climatesystems.ua"><b>office@climatesystems.ua</b></a></p></div>
+    <form class="form" data-rise>
+      <h3>Залиште контакти, і ми зателефонуємо</h3>
+      <label>Ваше ім'я<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="tel" type="tel" autocomplete="tel" required></label>
+      
+      <label>Тип об'єкта<select name="type"><option>Житлова нерухомість</option><option>Комерційна нерухомість</option><option>Промислові та виробничі об'єкти</option><option>Інфраструктурні та спеціалізовані об'єкти</option></select></label>
+      <label>Коротко про задачу<textarea name="msg" rows="2"></textarea></label>
+      <button class="btn g">Надіслати</button>
+      <p class="small">Макет: форма поки нічого не надсилає.</p>
+      <p class="done" role="status">Дякуємо! На готовому сайті заявка одразу потрапить до менеджера.</p>
+    </form>
+  </div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><img src="img/logo-dark-bg.svg" alt="Climate Systems"><p>Найкращі кліматичні рішення</p><p>Київ, вул. Шолуденка, 1А</p></div>
+  <nav aria-label="Сторінки"><a href="services.html">Послуги</a><a href="projects.html">Проєкти</a><a href="company.html">Компанія</a><a href="contacts.html">Контакти</a></nav>
+  <div><a href="contacts.html">+38 0XX XXX XX XX</a><a href="mailto:office@climatesystems.ua">office@climatesystems.ua</a><a href="https://www.instagram.com/climate_systems/">Instagram</a></div>
+  <p class="legal">© 2007–2026 Climate Systems. Макет. Фото-приклади: Unsplash; lun.ua; Wikimedia Commons: Influence Media (CC BY 4.0), Wolfmann (CC BY-SA 4.0), Tony Webster (CC BY 4.0), Los Angeles AFB (public domain). На сайті будуть фото компанії.</p>
+</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="map.js?v=19"></script>
+<script src="app.js?v=19"></script>
+<script src="v3.js?v=19"></script>
+</body>
+</html>
