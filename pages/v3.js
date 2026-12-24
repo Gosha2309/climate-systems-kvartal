@@ -113,12 +113,12 @@ $$('.form').forEach(f => f.addEventListener('submit', e => { e.preventDefault();
 // background variants: mockup only, remove once one is chosen
 const bgs = document.createElement('div');
 bgs.className = 'bgs'; bgs.setAttribute('role', 'group'); bgs.setAttribute('aria-label', 'Варіант фону');
-bgs.innerHTML = '<span>Фон</span>' + [['mix', 'Чергування', 'linear-gradient(90deg,#2a2c30 50%,#e4e1dc 50%)'], ['graphite', 'Графіт', '#2a2c30'], ['stone', 'Камінь', '#d8d4cd'], ['climate', 'Від холоду до тепла', 'linear-gradient(#a9cbe2,#ecbf9f)'], ['white', 'Білий, як було', '#fff']]
+bgs.innerHTML = '<button type="button" class="bgs-tab" aria-label="Варіанти фону" aria-expanded="false"></button><span>Фон</span>' + [['mix', 'Чергування', 'linear-gradient(90deg,#2a2c30 50%,#e4e1dc 50%)'], ['graphite', 'Графіт', '#2a2c30'], ['stone', 'Камінь', '#d8d4cd'], ['climate', 'Від холоду до тепла', 'linear-gradient(#a9cbe2,#ecbf9f)'], ['white', 'Білий, як було', '#fff']]
   .map(([k, n, s]) => `<button type="button" data-k="${k}" aria-label="${n}" style="--s:${s}"><b>${n}</b></button>`).join('');
 document.body.append(bgs);
 const setBg = k => {
   document.documentElement.dataset.bg = k; localStorage.setItem('cs-bg', k);
-  $$('button', bgs).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  $$('[data-k]', bgs).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
 };
-bgs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setBg(b.dataset.k); });
+bgs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) setBg(b.dataset.k); else b.setAttribute('aria-expanded', bgs.classList.toggle('open')); });
 setBg(document.documentElement.dataset.bg);
