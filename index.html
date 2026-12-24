@@ -16,17 +16,47 @@
 <title>Climate Systems: найкращі кліматичні рішення</title>
 <meta name="description" content="Команда професіоналів, яка з 2007 року створює комфортний та енергоефективний клімат для людей і бізнесу.">
 <link rel="icon" href="pages/img/mark.svg">
-<link rel="preload" as="image" href="photo/hero-s.webp?v=7" fetchpriority="high">
-<link rel="preload" as="image" type="image/avif" href="photo/hero.avif?v=7">
-<link rel="stylesheet" href="style.css?v=88">
+<link rel="preload" as="image" href="pages/img/logo-white.svg" fetchpriority="high">
+<script>
+// The loading screen. The percentage is honest: most of it is photo bytes that have really arrived, the rest is steps of building the city.
+// Photos are fetched here, all at once and before any other code; world.js takes them from boot.files. KB: file sizes, written by tools/build_quarter.py
+window.boot = (function () {
+  var KB = /*kb*/{"hero":807059,"t0":763965,"t0-m":369184,"t1":729297,"t1-m":343934,"t2":634388,"t2-m":320252,"t3":606843,"t3-m":300929,"s0":562206,"s0-m":278896,"s3":595692,"s3-m":280663,"s4":348496,"s4-m":173873,"p22":492776,"p22-m":233611}/*end*/, V = 7, root = document.documentElement, q = new URLSearchParams(location.search), phone = matchMedia('(max-width: 760px)').matches;
+  var b = { files: {}, on: false, at: function () {}, end: function () {}, log: q.has('dev') ? [] : null };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('still') || !window.ReadableStream || !window.createImageBitmap) return b;
+  var got = 0, all = 0, stage = 0, shown = 0, over = false, last = performance.now();
+  b.on = true; root.classList.add('loading');
+  if (!q.has('plain')) Object.keys(KB).forEach(function (n) {
+    if (n.slice(-2) === '-m' ? !phone : phone && n !== 'hero') return;
+    var size = KB[n], mine = 0, f = n + '.avif'; all += size;
+    b.files[f] = fetch('photo/' + f + '?v=' + V, n === 'hero' ? { priority: 'high' } : {}).then(function (r) {
+      if (!r.ok) throw Error(f); var rd = r.body.getReader(), parts = [];
+      return rd.read().then(function next(x) { if (x.done) { got += size - mine; return new Blob(parts, { type: 'image/avif' }); } parts.push(x.value); var k = Math.min(size - mine, x.value.length); mine += k; got += k; last = performance.now(); return rd.read().then(next); });
+    }); b.files[f].catch(function () { got += size - mine; });
+  });
+  b.at = function (v) { stage = Math.max(stage, v); last = performance.now(); };           // 0..1, how much of the city is ready
+  b.end = function () { if (over) return; over = true; root.classList.remove('loading'); root.classList.add('loaded'); };
+  function draw() {
+    if (over) return; var el = document.getElementById('loader'), to = stage >= 1 ? 1 : Math.min(.99, .6 * (all ? got / all : 1) + .4 * stage);
+    if (b.log) b.log.push([Math.round(performance.now()), Math.floor(shown * 100), Math.round(to * 100)]);
+    shown = Math.min(to, shown + Math.max(.004, (to - shown) * .18));
+    if (el) { el.style.setProperty('--p', shown.toFixed(3)); document.getElementById('ld-pct').textContent = Math.floor(shown * 100 + .001); if (shown >= 1) return setTimeout(b.end, 200); }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  setInterval(function () { var n = performance.now(); if (!document.hidden && (n - last > 15000 || n > 40000)) b.end(); }, 1000);   // the connection has died or is very slow: open the page with the still picture, the city joins later
+  return b;
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=89">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<link rel="modulepreload" href="world.js?v=88">
-<link rel="modulepreload" href="skin.js?v=88">
-<link rel="modulepreload" href="city/town.js?v=88">
-<link rel="modulepreload" href="city/kit.js?v=88">
-<link rel="modulepreload" href="city/wl.js?v=88">
-<link rel="modulepreload" href="city/three.js?v=88">
-<link rel="modulepreload" href="city/body.js?v=88">
+<link rel="modulepreload" href="world.js?v=89">
+<link rel="modulepreload" href="skin.js?v=89">
+<link rel="modulepreload" href="city/town.js?v=89">
+<link rel="modulepreload" href="city/kit.js?v=89">
+<link rel="modulepreload" href="city/wl.js?v=89">
+<link rel="modulepreload" href="city/three.js?v=89">
+<link rel="modulepreload" href="city/body.js?v=89">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js">
@@ -40,6 +70,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/shaders/OutputShader.js">
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true"><div class="ld-in"><div class="ld-frame"><i></i><i></i><i></i><i></i></div><div class="ld-logo"><img src="pages/img/logo-white.svg" alt=""><div class="ld-fill"><img src="pages/img/logo-white.svg" alt=""></div></div><span class="ld-pct" id="ld-pct">0</span></div></div>
 <a class="skip" href="#main">До змісту</a>
 <div class="world" aria-hidden="true"><canvas id="world"></canvas></div>
 <header class="top"><div>
@@ -86,6 +117,6 @@
 </main>
 <footer><div><a class="btn" href="pages/contacts.html#start">Почати співпрацю <span aria-hidden="true">→</span></a><p>© 2007–2026 Climate Systems. Макет, проба дизайну. Квартал намальовано кодом: White Lines відтворено за моделлю будинку, три інші будівлі узагальнені й не є об'єктами компанії. Інші сторінки поки з попереднього макета.</p></div></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script type="module" src="main.js?v=88"></script>
+<script type="module" src="main.js?v=89"></script>
 </body>
 </html>

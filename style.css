@@ -12,6 +12,25 @@ h1, h2, h3 { font-weight: 700; text-wrap: balance; } h1 { font-size: var(--t1); 
 :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .skip { position: fixed; left: 16px; top: -80px; z-index: 30; background: #fff; color: #2f3135; padding: 14px 20px; } .skip:focus { top: 16px; }
 
+/* the loading screen, the same as in v3: covers the page until the city is alive */
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--graphite); display: none; place-items: center; --p: 0; touch-action: none; }
+.loading { overflow: hidden; } .loading .loader { display: grid; } .loaded .loader { display: grid; animation: ld-out .9s var(--ease) forwards; }
+@keyframes ld-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+.ld-in { position: relative; padding: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 64px); }
+.ld-frame { position: absolute; inset: 0; }
+.ld-frame i { position: absolute; background: rgba(255,255,255,.55); }
+.ld-frame i:nth-child(1) { top: 0; left: 0; right: 0; height: 1px; transform-origin: left; transform: scaleX(clamp(0, calc(var(--p) * 4), 1)); }
+.ld-frame i:nth-child(2) { top: 0; right: 0; bottom: 0; width: 1px; transform-origin: top; transform: scaleY(clamp(0, calc(var(--p) * 4 - 1), 1)); }
+.ld-frame i:nth-child(3) { bottom: 0; left: 0; right: 0; height: 1px; transform-origin: right; transform: scaleX(clamp(0, calc(var(--p) * 4 - 2), 1)); }
+.ld-frame i:nth-child(4) { top: 0; left: 0; bottom: 0; width: 1px; transform-origin: bottom; transform: scaleY(clamp(0, calc(var(--p) * 4 - 3), 1)); }
+.ld-logo { position: relative; width: clamp(220px, 30vw, 380px); }
+.ld-logo > img { width: 100%; opacity: .14; }
+.ld-fill { position: absolute; inset: 0; clip-path: inset(calc(100% - 100% * var(--p)) 0 0 0); }
+.ld-fill img { width: 100%; }
+.ld-pct { position: absolute; right: 0; bottom: -34px; font-size: var(--t5); font-weight: 700; color: #d2d4d7; font-variant-numeric: tabular-nums; }
+.ld-pct::after { content: "%"; }
+.loading .hero > * { animation-play-state: paused; } .loading .world canvas { transition: none; }
+
 /* the scene: a ready picture first, the live canvas fades in over it */
 .world { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; background: var(--night) url(photo/hero-s.webp?v=7) 70% 50% / cover no-repeat; }
 .world canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s; } .live .world canvas { opacity: 1; }

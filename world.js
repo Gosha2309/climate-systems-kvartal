@@ -2,16 +2,16 @@
 // Everything is drawn by code, no models or textures are loaded.
 // createWorld(canvas, { low, progress }) -> { state, frame(dt), resize() }
 import * as THREE from 'three';
-import { town } from './city/town.js?v=88';
+import { town } from './city/town.js?v=89';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { build, bake, state as S, root, M as MT, LOW, car, reseed, rnd } from './city/kit.js?v=88';
-import { whiteLines, CY } from './city/wl.js?v=88';
-import { commercial, factory, logistics } from './city/three.js?v=88';
+import { build, bake, state as S, root, M as MT, LOW, car, reseed, rnd } from './city/kit.js?v=89';
+import { whiteLines, CY } from './city/wl.js?v=89';
+import { commercial, factory, logistics } from './city/three.js?v=89';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -189,8 +189,15 @@ const SITES = [
   { fn: factory, ox: 7, oy: -63, cut: { x: -36 + 5 * 64 / 7, y: 10, z: .3 }, top: 22, bottom: 0, auto: true },
   { fn: logistics, ox: -87, oy: -63, cut: { x: 10.4, y: 14, z: .3 }, top: 20, bottom: 0, auto: true }
 ];
-export async function createWorld(canvas, { low = false, fixed = false } = {}) {
-  LOW.on = low; const ph = matchMedia('(max-width: 760px)').matches; const breathe = () => new Promise(r => setTimeout(r));
+// photos are unpacked off the main thread while the city is being built; boot.files: already on their way since the first line of the page
+const phoneView = () => matchMedia('(max-width: 760px)').matches, partOf = (s, shots) => phoneView() && s !== shots[0] ? Math.min(.28, Math.max(0, s.cx - .36)) : -1; // a phone gets 72% of the photo's width, all it can show
+export function decode(shots, VER, low) {
+  const get = f => (window.boot && boot.files[f]) || fetch(`photo/${f}?v=${VER}`).then(r => { if (!r.ok) throw Error(f); return r.blob(); });
+  const one = async s => { const m = partOf(s, shots) >= 0, f = s.name + (m ? '-m' : ''), o = { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(low && !m ? { resizeWidth: 2160, resizeHeight: 1290, resizeQuality: 'high' } : {}) }; try { return await createImageBitmap(await get(f + '.avif'), o); } catch { return createImageBitmap(await get(f + '.webp'), o); } };
+  const lanes = Array.from({ length: low ? 2 : 3 }, () => Promise.resolve()); return shots.map((s, i) => { const k = i % lanes.length, p = lanes[k].then(() => one(s)); lanes[k] = p.catch(() => {}); return p; });
+}
+export async function createWorld(canvas, { low = false, fixed = false, breathe = () => new Promise(r => setTimeout(r)), progress = () => {} } = {}) {
+  LOW.on = low; const ph = matchMedia('(max-width: 760px)').matches;
   const R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   R.toneMapping = THREE.AgXToneMapping; R.toneMappingExposure = 1.4; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false; let shKey = '';
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, 3, 1600);
@@ -212,7 +219,7 @@ export async function createWorld(canvas, { low = false, fixed = false } = {}) {
     const put = (g, m, cast, ro) => { if (!g.i) return null; const q = new THREE.Mesh(g.geo(), m); q.castShadow = cast; q.receiveShadow = cast; q.renderOrder = ro || 0; scene.add(q); return q; };
     o.base = put(b.base.solid, solidMat('base', o), true); put(b.base.glass, glassMat(false, i, o.uWipe), false, 3);
     o.lid = [put(b.lid.solid, solidMat('lid', o), true), put(b.lid.glass, glassMat(true, i, o.uWipe), false, 4)].filter(Boolean);
-    o.flows = [flowMesh(b.flows.filter(f => !f.on), s.ox, -s.oy, flowMat(i, o.uBuilt, false)), flowMesh(b.flows.filter(f => f.on), s.ox, -s.oy, flowMat(i, o.uBuilt, true))]; scene.add(...o.flows); o.tris = (b.base.solid.i + b.base.glass.i + b.lid.solid.i + b.lid.glass.i) / 3; await breathe();
+    o.flows = [flowMesh(b.flows.filter(f => !f.on), s.ox, -s.oy, flowMat(i, o.uBuilt, false)), flowMesh(b.flows.filter(f => f.on), s.ox, -s.oy, flowMat(i, o.uBuilt, true))]; scene.add(...o.flows); o.tris = (b.base.solid.i + b.base.glass.i + b.lid.solid.i + b.lid.glass.i) / 3; progress((i + 1) / 6); await breathe();
   }
 
   // light that street lamps and shop windows throw on the ground, painted once from above
@@ -322,20 +329,19 @@ export async function createWorld(canvas, { low = false, fixed = false } = {}) {
     state: st, renderer: R, comp, scene, bloom, own, cam,
     resize(nw, nh) { w = nw; h = nh; size(); },
     // lays photos on the scene (skin.js): each photo gets the camera it was made with and a map of what that camera sees
-    async skin(shots, view, air, all, dev) {
-      const { skinShader, SLOTS, VER } = await import('./skin.js?v=88'), L = new THREE.ImageBitmapLoader(), W = low ? 2160 : 2880, H = W * 860 / 1440; L.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(low ? { resizeWidth: W, resizeHeight: H, resizeQuality: 'high' } : {}) });
-      const part = s => ph && s !== shots[0] ? Math.min(.28, Math.max(0, s.cx - .36)) : -1; // a phone gets 72% of the photo's width, all it can show
-      const L2 = new THREE.ImageBitmapLoader(); L2.setOptions({ imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-      const load = async s => { const p = new THREE.Texture(part(s) >= 0 ? await L2.loadAsync(`photo/${s.name}-m.avif?v=${VER}`).catch(() => L2.loadAsync(`photo/${s.name}-m.webp?v=${VER}`)) : await L.loadAsync(`photo/${s.name}.avif?v=${VER}`).catch(() => L.loadAsync(`photo/${s.name}.webp?v=${VER}`))); p.flipY = false; p.colorSpace = THREE.NoColorSpace; p.anisotropy = 8; p.generateMipmaps = true; p.minFilter = THREE.LinearMipmapLinearFilter; p.needsUpdate = true; R.initTexture(p); return p; };
-      const first = [await load(shots[0])];
+    async skin(shots, pics, view, air, all, dev, progress = () => {}) {
+      const { skinShader, SLOTS } = await import('./skin.js?v=89'), W = low ? 2160 : 2880, H = W * 860 / 1440, part = s => partOf(s, shots);
+      const load = async i => { const p = new THREE.Texture(await pics[i]); p.flipY = false; p.colorSpace = THREE.NoColorSpace; p.anisotropy = 8; p.generateMipmaps = true; p.minFilter = THREE.LinearMipmapLinearFilter; p.needsUpdate = true; R.initTexture(p); return p; };
+      const first = [await load(0)]; progress(.1); await breathe();
       const pass = new ShaderPass(skinShader(SLOTS)), u = pass.uniforms, keep = { ...st }, size0 = [w, h], hide = [...byCar, beams, snow, fanMesh];
       u.uInv = pass.material.uniforms.uInv = uInv; u.uW = pass.material.uniforms.uW = uW; u.uReg.value = U.uReg.value; still = true; w = 1440; h = 860;
       photos = shots.map((s, i) => { const v = view(s.view); Object.assign(st, v, { az: v.az + s.az, el: v.el + s.el, lift: 0, built: 1, blue: 0, therm: 0, flow: 0, dof: 0, temp: air }); this.frame(0); const x0 = part(s), tw = x0 < 0 ? W : Math.round(W * .72); if (x0 >= 0) { cam.setViewOffset(1440, 860, (x0 - v.ox) * 1440, v.oy * 860, 1440 * .72, 860); cam.updateProjectionMatrix(); }
         const t = new THREE.WebGLRenderTarget(tw, H, { format: THREE.RedFormat }); t.depthTexture = new THREE.DepthTexture(tw, H, THREE.UnsignedIntType); const was = hide.map(o => o.visible); hide.forEach(o => o.visible = false); R.setRenderTarget(t); R.clear(); R.render(scene, cam); R.setRenderTarget(null); hide.forEach((o, j) => o.visible = was[j]);
         const eye = cam.position.clone(), d = dev(s.view), a = (d.az + s.az) * Math.PI / 180, e = (d.el + s.el) * Math.PI / 180, r = d.dist * .94; // lead: where the page's camera stands on this screen when the photo is its own
-        return { name: s.name, pic: first[i], depth: t.depthTexture, M: new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), eye, lead: new THREE.Vector3(d.tx + Math.sin(a) * Math.cos(e) * r, d.ty + Math.sin(e) * r, d.tz + Math.cos(a) * Math.cos(e) * r), open: new THREE.Vector4(v.o0, v.o1, v.o2, v.o3), on: i ? 0 : 1 }; });
-      [w, h] = size0; still = false; comp.addPass(pass); skin = pass; rt.samples = 2; rt.dispose(); size(); for (const k of all) { Object.assign(st, view(k)); this.frame(0); } // every view once behind the first picture, so no flight has to wait
-      Object.assign(st, keep); this.frame(0); (async () => { const left = shots.map((s, i) => i).slice(1); while (left.length) { left.sort((a, b) => cam.position.distanceTo(photos[a].lead) - cam.position.distanceTo(photos[b].lead)); const i = left.shift(); try { photos[i].pic = await load(shots[i]); } catch (e) { console.warn('photo is missing:', shots[i].name); } } performance.mark('all photos'); })(); return pass;
+        return { name: s.name, pic: first[i], depth: t.depthTexture, M: new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse), eye, lead: new THREE.Vector3(d.tx + Math.sin(a) * Math.cos(e) * r, d.ty + Math.sin(e) * r, d.tz + Math.cos(a) * Math.cos(e) * r), open: new THREE.Vector4(v.o0, v.o1, v.o2, v.o3), on: 1 }; }); progress(.3); await breathe();
+      let n = 1; await Promise.all(shots.map(async (s, i) => { if (!i) return; try { photos[i].pic = await load(i); } catch (e) { console.warn('photo is missing:', s.name); } progress(.3 + .5 * ++n / shots.length); })); performance.mark('all photos'); await breathe();
+      [w, h] = size0; still = false; comp.addPass(pass); skin = pass; rt.samples = 2; rt.dispose(); size(); for (const [j, k] of all.entries()) { Object.assign(st, view(k)); this.frame(0); progress(.8 + .2 * (j + 1) / all.length); await breathe(); } // every view once behind the first picture, so no flight has to wait
+      Object.assign(st, keep); this.frame(0); return pass;
     },
     // at the start: draw a few frames, see how long the graphics card needs, pick the sharpness it can hold
     tune() {

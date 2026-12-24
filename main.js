@@ -34,7 +34,7 @@ const view = k => { const v = { ...BASE, ...VIEWS[k] }; if (!phone.matches) retu
 
 const dip = document.createElement('i'); dip.className = 'dip'; dip.style.opacity = 0; $('.world').append(dip);
 // until the scene is ready the page shows the photo of the current screen
-const still0 = k => { $('.world').style.backgroundImage = SKIN ? `url(photo/${phone.matches || ['s1', 's2', 's5'].includes(k) ? 'hero' : k}.avif?v=7), url(photo/hero-s.webp?v=7)` : `url(poster${phone.matches ? '-m' : ''}.webp)`; };
+const still0 = k => { if (!root.classList.contains('calm')) return; $('.world').style.backgroundImage = SKIN ? `url(photo/${phone.matches || ['s1', 's2', 's5'].includes(k) ? 'hero' : k}.avif?v=7), url(photo/hero-s.webp?v=7)` : `url(poster${phone.matches ? '-m' : ''}.webp)`; };
 let world = null, current = '', temp = -5, touched = false;
 function show(k) {
   if (k === current) return; const from = current; current = k; root.dataset.view = k[0]; root.dataset.shot = k; if (!world) return still0(k);
@@ -97,27 +97,29 @@ function read() {
   show(k);
 }
 
-function fallback() { root.classList.add('calm'); root.classList.remove('live'); }
+function fallback() { root.classList.add('calm'); root.classList.remove('live'); still0(current || 'hero'); boot.end(); }
 // photos laid on the 3D quarter, see skin.js; ?plain switches them off. Outside +22° the air stays as in the photos
 let AIR = 5;
 const air = () => SKIN && current !== 'p22' ? AIR : temp;
 // if the phone closed the page twice while the scene was loading, it gets still pictures instead of a third try
 const boots = { get n() { try { return +sessionStorage.getItem('boots') || 0; } catch { return 0; } }, set n(v) { try { sessionStorage.setItem('boots', v); } catch { /* private mode */ } } };
 async function start() {
-  read(); if (!current) still0('hero');
+  read();
   if (calm || Q.has('still') || !gsap || (phone.matches && boots.n > 1)) return fallback();
   if (phone.matches) { boots.n++; addEventListener('pagehide', () => { boots.n = 0; }); }
-  const canvas = $('#world');
+  const canvas = $('#world'), low = phone.matches || (navigator.hardwareConcurrency || 8) < 5, frame = () => new Promise(r => { const t = setTimeout(r, 80); requestAnimationFrame(() => { clearTimeout(t); setTimeout(r); }); });
+  await frame(); let S, pics; // the loading screen is drawn before the heavy work starts
   try {
-    const { createWorld } = await import('./world.js?v=88'); world = await createWorld(canvas, { low: phone.matches || (navigator.hardwareConcurrency || 8) < 5, fixed: Q.has('dev') });
+    const [W, m] = await Promise.all([import('./world.js?v=89'), SKIN && import('./skin.js?v=89')]); boot.at(.08); S = m; if (S) { S.SHOTS.forEach(q => q.cx = CX[q.view]); pics = W.decode(S.SHOTS, S.VER, low); }
+    world = await W.createWorld(canvas, { low, fixed: Q.has('dev'), breathe: frame, progress: v => boot.at(.08 + v * .5) });
   } catch (e) { console.warn('3D scene is off:', e.message); return fallback(); }
   const fit = () => { world.resize(canvas.clientWidth, canvas.clientHeight); const k = current; if (k) { current = ''; show(k); } };
   Object.assign(world.state, { temp: air(), a0: +(temp < 16), a1: +(temp > 24) }); fit(); lastY = -1; current = ''; read(); performance.mark('built');
-  await world.renderer.compileAsync(world.scene, world.cam); performance.mark('compiled');
-  if (SKIN) await import('./skin.js?v=88').then(m => (m.SHOTS.forEach(q => q.cx = CX[q.view]), world).skin(m.SHOTS, k => ({ ...BASE, ...VIEWS[k] }), m.AIR, Object.keys(VIEWS), view).then(p => { for (const q of m.SHOTS) VIEWS[q.view] = { ...VIEWS[q.view], az: ({ ...BASE, ...VIEWS[q.view] }).az + q.az, el: ({ ...BASE, ...VIEWS[q.view] }).el + q.el, dist: ({ ...BASE, ...VIEWS[q.view] }).dist * .94 }; fit(); return p; })).then(p => { if (Q.has('dev')) window.skinPass = p; }).catch(e => console.warn('photos are off:', e.message)); world.tune(); // the picture stays while the graphics card gets ready, scrolling is not blocked
+  await world.renderer.compileAsync(world.scene, world.cam); performance.mark('compiled'); boot.at(.66);
+  if (S) await Promise.resolve(S).then(m => world.skin(m.SHOTS, pics, k => ({ ...BASE, ...VIEWS[k] }), m.AIR, Object.keys(VIEWS), view, v => boot.at(.66 + v * .3)).then(p => { for (const q of m.SHOTS) VIEWS[q.view] = { ...VIEWS[q.view], az: ({ ...BASE, ...VIEWS[q.view] }).az + q.az, el: ({ ...BASE, ...VIEWS[q.view] }).el + q.el, dist: ({ ...BASE, ...VIEWS[q.view] }).dist * .94 }; fit(); return p; })).then(p => { if (Q.has('dev')) window.skinPass = p; }).catch(e => console.warn('photos are off:', e.message)); performance.mark('skin'); await frame(); world.tune(); performance.mark('tuned'); // the picture stays while the graphics card gets ready, scrolling is not blocked
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); gsap.ticker.remove(tick); fallback(); });
   let w = innerWidth; addEventListener('resize', () => { if (innerWidth !== w || !phone.matches) { w = innerWidth; fit(); } });
-  let shown = false; function tick(t, dt) { if (document.hidden) return; read(); world.frame(dt / 1000); if (!shown) { shown = true; boots.n = 0; root.classList.add('live'); performance.mark('live'); } }
+  let shown = 0; function tick(t, dt) { if (document.hidden) return; read(); world.frame(dt / 1000); if (shown < 4 && ++shown === 4) { boots.n = 0; root.classList.add('live'); performance.mark('live'); boot.at(1); } }
   gsap.ticker.lagSmoothing(0); // rare frames must not stretch the moves between views
   gsap.ticker.add(tick); if (Q.has('dev')) Object.assign(window, { world, show, VIEWS });
 }
